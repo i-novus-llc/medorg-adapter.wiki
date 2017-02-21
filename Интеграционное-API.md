@@ -6,7 +6,7 @@
 ## RESTful API
 ### Обращение потребителя к адаптеру для получения id принятого в обработку сообщения
 Целевой метод: **/rest/sendDocument**
-Параметры запроса:
+#### Параметры запроса
 * **oid** - OID медицинского учреждения.
 * **service** - Имя подсистемы и целевого метода. Указывается в формате target.method, где target - имя подсистемы, method - имя метода подсистемы.
 * **document** - Документ, кодированный в base64, который передается целевому методу для обработки.
@@ -15,8 +15,7 @@
 В параметре endPoint запроса, потребитель передает адрес сервиса ИПС, который необходимо вызвать. Пример строки-запроса:
 `https://medorg.i-novus.ru/medorg-adapter/rest/sendDocument?endPoint=http://ips-test.rosminzdrav.ru/57234d87b0838`
 
-Пример запроса:
-
+#### Пример запроса
 `POST https://medorg.i-novus.ru/medorg-adapter/rest/sendDocument?endPoint=http://ips-test.rosminzdrav.ru/57234d87b0838 HTTP/1.1`
 
 `Accept-Encoding: gzip,deflate`
@@ -35,7 +34,7 @@
 
 `oid=1.2.643.5.1.13.13.12.2.77.9211&service=mo.read&document=PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9InllcyI%2FPg0KPGVtcHR5Lz4%3D&callbackUrl=https%3A%2F%2Ftasks.i-novus.ru%2FCallback`
 
-Пример ответа: 
+#### Пример ответа
 
 `HTTP/1.1 200 OK`
 
@@ -60,7 +59,7 @@
 `</content>`
 
 ## Вызов сервиса потребителя для доставки результирующего сообщения адаптером
-Пример запроса:
+#### Пример запроса
 
 `POST https://tasks.i-novus.ru/Callback HTTP/1.1`
 
@@ -90,7 +89,7 @@
 
 `</content>`
 
-Пример ответа: 
+#### Пример ответа
 `HTTP/1.1 200 OK`
 или
 `HTTP/1.1 202 Accepted`
